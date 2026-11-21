@@ -102,7 +102,7 @@ Based on the analysis:
 
 The Power BI dashboard recreates the core SQL analysis using DAX and presents the results through business-focused KPIs and visualizations.
 
-![E-commerce Performance Dashboard](images/dashboard.png)
+![E-commerce Performance Dashboard](images/Dashboard1.png)
 
 The dashboard includes:
 
