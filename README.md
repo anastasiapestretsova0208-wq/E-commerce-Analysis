@@ -27,12 +27,13 @@ The analysis focuses on three main questions:
 
 ## **Dataset**
 The dataset contains e-commerce data about:
-orders
-order items
-refunds
-products
-website sessions
-website pageviews
+
+- orders
+- order items
+- refunds
+- products
+- website sessions
+- website pageviews
 
 
 ## **Analysis** 
@@ -53,19 +54,21 @@ This indicates improved financial performance compared with the same period in 2
 Campaign performance was evaluated by comparing the number of unique visitors attributed to each campaign with the number of those users who made a purchase.
 |Campaign| Visitors|	Buyers|	Conversion Rate|
 |---|---:|---:|---:|
-|nonbrand|	337 615|	22,640|	6.71%|
-|brand|	36 439|	3 182|	8.73%|
-|desktop_targeted|	5 590	|288|	5.15%|
-|pilot|	5 095|	55|	1.08%|
+|nonbrand|	337,615|	22,640|	6.71%|
+|brand|	36,439|	3,182|	8.73%|
+|desktop_targeted|	5,590|	288|	5.15%|
+|pilot|	5,095|	55|	1.08%|
 
 Sessions with a NULL campaign value were excluded from campaign-level comparisons because they could not be attributed to a specific marketing campaign.
+
+Note: the **8.04%** Campaign Conversion Rate shown as a KPI card on the Power BI dashboard is the overall rate across all sessions (including those without a campaign), so it differs from the campaign-level rates in the table above.
 
 **Findings**:
 
 - **nonbrand** generated the highest traffic volume and the largest number of buyers.
--	**brand achieved** the highest conversion rate at approximately 8.73%, despite generating substantially less traffic than nonbrand.
--	**desktop_targeted** converted approximately 5.15% of visitors.
--	**pilot** had the lowest conversion rate at approximately 1.08% and may require further investigation.
+- **brand** achieved the highest conversion rate at approximately 8.73%, despite generating substantially less traffic than nonbrand.
+- **desktop_targeted** converted approximately 5.15% of visitors.
+- **pilot** had the lowest conversion rate at approximately 1.08% and may require further investigation.
 
 These results demonstrate an important distinction between campaign scale and campaign efficiency: nonbrand generated the most customers, while brand converted its traffic more efficiently.
 
@@ -73,11 +76,11 @@ These results demonstrate an important distinction between campaign scale and ca
 Customer retention was measured by identifying customers who placed at least two orders.
 |Metric|	Result|
 |---|---:|
-|Unique Customers|	31 696|
+|Unique Customers|	31,696|
 |Repeat Customers|	591|
 |Repeat Customer Rate|	1.86%|
 
-Finding: Only 591 of 31 696 customers made two or more purchases, resulting in a 1.86% repeat customer rate.
+Finding: Only 591 of 31,696 customers made two or more purchases, resulting in a 1.86% repeat customer rate.
 This suggests that repeat purchasing represents a relatively small share of the customer base and could be explored further to identify opportunities for improving retention.
 
 ## Key Insights
