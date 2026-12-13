@@ -15,7 +15,7 @@ Business Questions:
 -- Compare March 2015 profit with March 2014
 -- ============================================================
 
-WITH profit_by_year AS (
+WITH profit_by_month AS (
     SELECT
         DATE_TRUNC('month', created_at)::date AS month,
         SUM(price_usd) AS revenue,
@@ -41,7 +41,7 @@ SELECT
         ((profit - previous_profit) / previous_profit) * 100,
         2
     ) AS profit_change_percent
-FROM profit_by_year
+FROM profit_by_month
 ORDER BY month;
 
 
@@ -63,6 +63,7 @@ SELECT
 FROM website_sessions AS ws
 LEFT JOIN orders AS o
     ON ws.website_session_id = o.website_session_id
+WHERE ws.utm_campaign IS NOT NULL  -- sessions without a campaign cannot be attributed
 GROUP BY ws.utm_campaign
 ORDER BY visitors DESC;
 
