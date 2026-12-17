@@ -1,0 +1,7 @@
+duckdb>=2.0,<3
+pandas>=3.1,<4
+pyyaml>=6.0,<7
+requests>=2.34,<3
+python-dotenv>=1.2,<2
+anthropic>=2.21,<3
+pytest>=9.2,<10

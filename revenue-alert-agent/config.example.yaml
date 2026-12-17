@@ -1,0 +1,65 @@
+# Copy this file to config.yaml. Secrets do not belong here: they live only in .env.
+
+# Scheduled mode: demo or production. Switch it with .\agent demo or .\agent production, which also update the schedule.
+mode: demo
+
+schedule:
+  production_time: "09:00"   # daily run; run .\agent production again after changing it
+  logs: logs                 # one file per run
+  log_retention_days: 30
+
+# Demo: every run plays the next day of history on a separate database.
+demo:
+  source: data/source        # folder with the Maven Fuzzy Factory CSV files, read only
+  database: revenue_demo.duckdb
+  state: data/demo/state.json
+  archive: data/demo/archive
+  start_date: 2015-02-01
+  interval_minutes: 5        # run .\agent demo again after changing it
+
+# Paths are relative to this file.
+paths:
+  database: revenue.duckdb
+  inbox: data/inbox
+  archive: data/archive
+  failed: data/failed        # files that could not be loaded
+  sql: sql
+
+# Table name = CSV file prefix: <table>.csv or <table>_*.csv. Columns are defined in sql/schema.sql.
+tables:
+  - products
+  - website_sessions
+  - website_pageviews
+  - orders
+  - order_items
+  - order_item_refunds
+
+quality:
+  freshness_hours: 36        # no new orders for longer than this = STALE, revenue is not checked
+  zero_days_lookback: 60     # how many days back to look for missing days and days without orders
+
+marts:
+  refresh_days: 21           # recalculate this many recent days plus the days touched by new files
+
+alerts:
+  grain: week                # full weeks, Monday to Sunday
+  threshold_pct: 10          # business decision: alert when revenue is down by at least this much
+  baseline: rolling_avg_4    # rolling_avg_4 (previous 4 full weeks) or prev_period (previous week)
+  min_baseline_revenue: 1000 # no verdict below this baseline
+  refund_maturity_days: 16   # NET is checked this many days after the week ends
+  top_n: 3                   # products and channels shown in an alert
+
+# If the explanation fails for any reason, the alert is sent without it.
+explanation:
+  explainer: claude_cli      # claude_cli (Claude Code) or api (ANTHROPIC_API_KEY in .env)
+  explainer_timeout_seconds: 180
+  explainer_max_words: 80
+  explainer_row_limit: 200   # rows returned per SELECT
+  claude_path: claude        # full path if claude is not in PATH
+  explainer_api_model: claude-opus-5-5  # used only with explainer: api
+
+# The webhook address is only in .env (SLACK_WEBHOOK_URL).
+slack:
+  timeout_seconds: 10
+  max_retries: 3
+  retry_delay_seconds: 1     # doubles before every retry

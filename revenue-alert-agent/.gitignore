@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+# Локальні налаштування з особистими шляхами; зразок: config.example.yaml
+config.yaml
+.venv/
+__pycache__/
+.pytest_cache/
+*.duckdb
+*.duckdb.wal
+data/inbox/*
+data/archive/*
+data/failed/
+data/demo/
+data/source/
+data/agent.lock
+logs/
+!.gitkeep

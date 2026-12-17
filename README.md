@@ -6,6 +6,13 @@ The goal of the analysis is to evaluate business performance, understand the eff
 The analysis was first performed using SQL in PostgreSQL and then recreated in Power BI using DAX measures and data visualizations.
 
 
+## **Next Step: Revenue Alert Agent**
+The same dataset also powers [**Revenue Alert Agent**](revenue-alert-agent/), an automated follow-up to this analysis.
+It loads new data every day, checks its quality, detects weekly revenue drops, and posts an alert to Slack with an AI explanation of the likely cause.
+
+**Stack:** Python, DuckDB, SQL, Slack, Claude
+
+
 ## **Business Legend**
 The company wants to evaluate the results of its e-commerce initiatives. It uses advertising campaigns to attract customers. Therefore, management is seeking to assess the business results: changes in financial performance, how effective the campaigns are in attracting customers, and how many customers return.
 
